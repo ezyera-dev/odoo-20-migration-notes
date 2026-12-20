@@ -127,6 +127,7 @@ It logs a **WARNING** for cases it only partly handles. The important one: an AC
 
 **More from EzyEra**
 - 📄 [Free one-page Odoo 17 → 20 breaking changes cheat sheet](https://ezyera.gumroad.com/l/odoo-breaking-changes)
+- 🔍 [Security Risk Auditor](https://apps.odoo.com/apps/modules/20.0/ezyera_security_auditor) (free Odoo 20 app): finds risky ir.access lines and shows who can see what
 - 🛡️ [Odoo 20 Security Migration Pack](https://ezyera.gumroad.com/l/odoo20-security-pack): converter script with risk report, 15 ir.access patterns, test checklist ($9)
 - 💻 [GitHub: odoo-20-migration-notes](https://github.com/ezyera-dev/odoo-20-migration-notes)
 - 🎯 [Odoo Developer Interview Kit (v17–v20)](https://ezyera.gumroad.com/l/odoo-interview-kit): 150 questions with answers, including Odoo 20 security. Code **ODOO20** = 25% off until 15 Jan.

@@ -11,6 +11,7 @@ Each change shows the old code, the new code and a one-line explanation. Newest 
 ## Contents
 
 - 📘 Deep dive: [ir.access in Odoo 20: rewriting your security files](ir-access.md)
+- 🔍 [Security Risk Auditor](https://apps.odoo.com/apps/modules/20.0/ezyera_security_auditor) (free Odoo 20 app): finds risky ir.access lines and shows who can see what
 - 🛡️ [Odoo 20 Security Migration Pack](https://ezyera.gumroad.com/l/odoo20-security-pack): converter script with risk report, 15 ir.access patterns, test checklist ($9)
 
 - [Odoo 20 (from 19)](#odoo-20-from-19)
