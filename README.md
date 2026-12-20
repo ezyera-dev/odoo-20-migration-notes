@@ -40,7 +40,18 @@ access_vehicle_service_user,vehicle.service user,model_vehicle_service,group_ser
 </record>
 ```
 
-**After (20)** — one file, `security/ir.access.csv`. Check the exact column names against a core module's `security/ir.access.csv` in your Odoo 20 source before writing yours.
+**After (20)** — one file, `security/ir.access.csv`. The same access as above becomes:
+
+```csv
+id,name,model_id,group_id/id,operation,domain
+access_vehicle_service_user_own,Own services only,vehicle.service,my_module.group_service_user,cru,"[('user_id', '=', user.id)]"
+```
+
+- `model_id` is the model name, `group_id/id` the group's XML ID.
+- `operation` is letters: `c` create, `r` read, `u` write, `d` unlink (for example `crud`, `ru`).
+- An empty `domain` means all records.
+
+**You don't have to write it by hand:** `odoo-bin upgrade_code` runs a dedicated script (`19.4-00-ir-access.py`) that generates `ir.access.csv` from your old CSV and rules. Global rules become group-less lines; group rules are paired with the access lines of the same or implied groups. It logs a **WARNING** for cases it only partly handles (for example an access line in one group combined with domain rules in another, which used to give access to all records). Read every warning and fix those by hand.
 
 Rules to remember:
 
@@ -72,7 +83,7 @@ limit = int(self.env['ir.config_parameter'].sudo().get_param('my_module.limit', 
 limit = self.env['ir.config_parameter'].sudo().get_int('my_module.limit', 10)
 ```
 
-Also available: `get_bool`, `get_float`, `get_str`, and matching `set_*` methods. A stored `0` is a valid value; the default is used only when the value is missing or invalid.
+Also available: `get_bool`, `get_float`, `get_str`, and matching `set_*` methods. `get_param` no longer exists in Odoo 20, so old calls fail. A stored `0` is a valid value; the default is used only when the value is missing or invalid.
 
 ### 4. XML-RPC and JSON-RPC are deprecated
 
